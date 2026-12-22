@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'" />
+  <title>Bibliographer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><img src="logo.png" alt="" width="24" height="24" /> Bibliographer</div>
+    <button id="file-status" class="file-status" title="">
+      <span class="dot"></span><span class="label">Untitled bibliography</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="cite-box">
+      <form id="search-form" autocomplete="off">
+        <input id="search" type="text" spellcheck="false"
+          placeholder="Enter a URL, ISBN, DOI, PMID, arXiv ID, or title" aria-label="Find a source" />
+        <button id="search-btn" type="submit" class="primary">Cite</button>
+      </form>
+      <div class="cite-sub">
+        <button id="manual-btn" class="link">Manual entry</button>
+        <span id="search-source" class="muted"></span>
+      </div>
+      <div id="choices" class="choices" hidden></div>
+    </section>
+
+    <section class="bib-section">
+      <div class="bib-toolbar">
+        <label class="field-inline">Citation style
+          <select id="style-select"></select>
+        </label>
+        <label class="field-inline">Language
+          <select id="locale-select"></select>
+        </label>
+        <span class="spacer"></span>
+        <button id="verify-btn" class="secondary" title="Compare every entry with published records and fix it">Check Citations</button>
+        <button id="copy-bib" class="secondary">Copy to Clipboard</button>
+      </div>
+      <div id="style-error" class="banner warn" hidden></div>
+      <div id="verify-banner" class="banner info" hidden></div>
+      <div id="bibliography" class="bibliography"></div>
+      <div id="empty" class="empty" hidden>
+        <h2>Your bibliography is empty</h2>
+        <p>Paste a link, DOI, ISBN or title above and press <b>Cite</b>.</p>
+        <p class="muted">Use <b>File › Open</b> to work on an existing <code>.bib</code>, <code>.ris</code> or CSL-JSON file,
+          or <b>File › Save As</b> to start one. While a file is open, every change is written to it straight away.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <!-- Item editor -->
+  <dialog id="editor" class="modal wide">
+    <form method="dialog" id="editor-form">
+      <header><h2 id="editor-title">Edit item</h2></header>
+      <div class="modal-body">
+        <div class="grid">
+          <label>Item type <select id="ed-type"></select></label>
+          <label>Citation key <input id="ed-key" spellcheck="false" placeholder="generated automatically" /></label>
+        </div>
+        <div class="creators-block">
+          <div class="row-head"><span>Creators</span><button type="button" id="add-creator" class="link">+ Add creator</button></div>
+          <div id="creators"></div>
+        </div>
+        <div id="ed-fields" class="grid"></div>
+        <button type="button" id="toggle-all-fields" class="link">Show all fields</button>
+      </div>
+      <footer>
+        <button type="button" id="ed-delete" class="danger">Delete</button>
+        <span class="spacer"></span>
+        <button type="button" id="ed-cancel" class="secondary">Cancel</button>
+        <button id="ed-save" value="save" class="primary">Done</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Style picker -->
+  <dialog id="style-picker" class="modal">
+    <form method="dialog">
+      <header><h2>Other citation styles</h2></header>
+      <div class="modal-body">
+        <input id="style-filter" type="search" placeholder="Search 10,000+ styles from the Zotero Style Repository" />
+        <ul id="style-results" class="style-results"></ul>
+        <p class="muted small">Or type a style ID from <span class="mono">zotero.org/styles</span>:</p>
+        <div class="inline">
+          <input id="style-id" class="mono" placeholder="e.g. journal-of-the-royal-society-interface" spellcheck="false" />
+          <button type="button" id="style-id-use" class="secondary">Use</button>
+        </div>
+      </div>
+      <footer><span class="spacer"></span><button value="cancel" class="secondary">Close</button></footer>
+    </form>
+  </dialog>
+
+  <!-- Settings -->
+  <dialog id="settings" class="modal">
+    <form method="dialog" id="settings-form">
+      <header><h2>Settings</h2></header>
+      <div class="modal-body">
+        <div class="setting-group">
+          <div class="group-head">
+            <span>Where citation data comes from</span>
+            <button type="button" id="help-btn" class="icon help-btn" title="How lookups work">?</button>
+          </div>
+          <div class="source-row">
+            <label class="switch" title="Use Zotero online"><input type="checkbox" id="set-online" /><span class="slider"></span></label>
+            <div class="source-text"><b>Zotero online</b><span class="small muted">The translation-server zbib.org uses</span></div>
+            <button type="button" class="secondary" data-test="online">Test</button>
+          </div>
+          <p class="small test-result" id="res-online"></p>
+          <div class="source-row">
+            <label class="switch" title="Use this server"><input type="checkbox" id="set-custom" /><span class="slider"></span></label>
+            <div class="source-text grow"><b>Other server</b>
+              <input id="set-server" class="mono" spellcheck="false" placeholder="https://translate.manubot.org" />
+            </div>
+            <button type="button" class="secondary" data-test="custom">Test</button>
+          </div>
+          <p class="small test-result" id="res-custom"></p>
+          <div class="source-row">
+            <label class="switch" title="Use the local Docker server"><input type="checkbox" id="set-docker" /><span class="slider"></span></label>
+            <div class="source-text"><b>Local Docker</b><span class="small muted">zotero/translation-server on localhost:1969</span></div>
+            <button type="button" class="secondary" id="docker-start">Start</button>
+            <button type="button" class="secondary" data-test="docker">Test</button>
+          </div>
+          <p class="small test-result" id="res-docker"></p>
+          <p class="small muted">If none of these finds a source, the built-in lookups are used (doi.org, Crossref, Open Library, PubMed, page metadata).</p>
+        </div>
+        <label class="check"><input type="checkbox" id="set-verify" /> Check and correct citations when I open a file</label>
+        <label>Theme
+          <select id="set-theme">
+            <option value="irix">IRIX Classic (Indigo Magic)</option>
+            <option value="github">GitHub Light</option>
+            <option value="onedark">One Dark</option>
+            <option value="dracula">Dracula</option>
+            <option value="catppuccin">Catppuccin Mocha</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="set-autosave" /> Auto-save every change to the open file</label>
+        <label class="check"><input type="checkbox" id="set-reopen" /> Reopen the last file at startup</label>
+        <label><span>Write <span class="mono">.bib</span> files as</span>
+          <select id="set-flavor"><option value="bibtex">BibTeX</option><option value="biblatex">BibLaTeX</option></select>
+        </label>
+      </div>
+      <footer><span class="spacer"></span><button type="button" id="set-cancel" class="secondary">Cancel</button><button value="save" class="primary">Save</button></footer>
+    </form>
+  </dialog>
+
+  <!-- Help -->
+  <dialog id="help" class="modal">
+    <form method="dialog">
+      <header><h2>How lookups work</h2></header>
+      <div class="modal-body help-body">
+        <h3>Translation-servers</h3>
+        <p>A Zotero translation-server runs Zotero's site translators. They give the best results for web pages such as
+          news sites, library catalogues and publisher pages. Bibliographer asks the servers you switch on, in this order:</p>
+        <ol>
+          <li><b>Local Docker</b>: a server running on this computer. Nothing you look up leaves your PC except the page fetch itself.</li>
+          <li><b>Other server</b>: any server address, for example the public <span class="mono">https://translate.manubot.org</span>.</li>
+          <li><b>Zotero online</b>: the server zbib.org uses. Your lookups are sent to Zotero.</li>
+        </ol>
+        <p>If none of them has an answer, the built-in lookups are used: doi.org, Crossref, DataCite, Open Library,
+          Google Books, PubMed, and the page's own metadata.</p>
+        <h3>Running the server in Docker</h3>
+        <p>Install <b>Docker Desktop</b> and start it. Then press <b>Start</b> next to Local Docker, or run this command once:</p>
+        <p class="mono code">docker run -d -p 1969:1969 --restart unless-stopped --name translation-server zotero/translation-server</p>
+        <p>The container keeps running in the background and starts again with Docker. <b>Test</b> checks that it answers.</p>
+        <h3>Checking citations</h3>
+        <p>When you open a file, or choose <b>Edit › Check and Correct All Citations</b>, every entry is compared with
+          published records: its DOI or ISBN if it has one, otherwise a Crossref search on its title, authors and year.
+          Entries that clearly match are corrected (the citation key is kept). Entries that can't be matched are shown in
+          <span class="bad">red</span> so you can fix them by hand. Before the first correction, the original file is saved
+          next to it as <span class="mono">.before-check.bak</span>.</p>
+      </div>
+      <footer><span class="spacer"></span><button value="close" class="primary">Close</button></footer>
+    </form>
+  </dialog>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

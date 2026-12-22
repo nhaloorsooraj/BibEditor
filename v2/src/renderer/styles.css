@@ -1,0 +1,403 @@
+/* Bibliographer: a friendly theme in the spirit of SGI IRIX's Indigo Magic desktop.
+   Blue-grey panels, Motif-style bevels (light top/left edge, dark bottom/right),
+   Helvetica, and 4Dwm-style title strips. */
+:root {
+  --base: #b8bac6;        /* panel grey with IRIX's slight blue cast */
+  --base-hi: #e4e5ec;     /* bevel highlight */
+  --base-lo: #6e7080;     /* bevel shadow */
+  --base-deep: #4a4c58;
+  --field: #e9e8e0;       /* text field / paper */
+  --paper: #f4f3ec;
+  --text: #121218;
+  --muted: #4c4e5c;
+  --title-a: #7b80b5;     /* 4Dwm title bar */
+  --title-b: #555a90;
+  --select: #c6a65a;      /* Indigo Magic gold for selection/focus */
+  --select-soft: #e8d9a8;
+  --ok: #2c7a32;
+  --warn: #9a6200;
+  --err: #a2201a;
+  --bevel-out: inset 1px 1px 0 var(--base-hi), inset -1px -1px 0 var(--base-lo);
+  --bevel-out2: inset 2px 2px 0 var(--base-hi), inset -2px -2px 0 var(--base-lo);
+  --bevel-in: inset 1px 1px 0 var(--base-lo), inset -1px -1px 0 var(--base-hi);
+  --bevel-in2: inset 2px 2px 0 var(--base-lo), inset -2px -2px 0 var(--base-hi);
+  /* values the other themes override */
+  --page: var(--base);
+  --title-text: #fff;
+  --title-muted: #e3e4f2;
+  --title-shadow: 1px 1px 0 rgba(0,0,0,.45);
+  --btn-a: #d3d4de;
+  --btn-b: #a9abb9;
+  --primary-a: var(--title-a);
+  --primary-b: var(--title-b);
+  --primary-text: #fff;
+  --primary-ring: 2px solid var(--base-deep);
+  --link: #2e3478;
+  --link-hover: #000;
+  --rule: #d4d2c6;
+  --hover: #ecebe2;
+  --radius: 0px;
+  --radius-sm: 2px;
+  --drop: 3px 3px 0 rgba(0,0,0,.35);
+  --drop-lg: 5px 5px 0 rgba(0,0,0,.35);
+  --backdrop: rgba(40,42,60,.35);
+  --box-gap: 16px;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  font: 14px/1.5 "Segoe UI", Helvetica, Arial, sans-serif;
+  background: var(--page);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+}
+body.busy { cursor: progress; }
+button, input, select, textarea { font: inherit; color: inherit; }
+.mono { font-family: "Courier New", Courier, Consolas, monospace; }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+.spacer { flex: 1; }
+[hidden] { display: none !important; }
+::selection { background: var(--select-soft); color: var(--text); }
+
+/* Motif-style scrollbars */
+::-webkit-scrollbar { width: 14px; height: 14px; background: var(--base); box-shadow: var(--bevel-in); }
+::-webkit-scrollbar-thumb { background: var(--base); box-shadow: var(--bevel-out2); border: 1px solid var(--base-deep); }
+::-webkit-scrollbar-thumb:active { box-shadow: var(--bevel-in2); }
+::-webkit-scrollbar-button:single-button { display: none; height: 14px; width: 14px; background: var(--base); box-shadow: var(--bevel-out); }
+
+/* ---------- title strip (like a 4Dwm window title) ---------- */
+.topbar {
+  display: flex; align-items: center; gap: 12px;
+  padding: 5px 10px 5px 8px;
+  background: linear-gradient(to bottom, var(--title-a), var(--title-b));
+  color: var(--title-text);
+  border-bottom: 2px solid var(--base-deep);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.2);
+}
+.brand {
+  font-weight: 600; font-size: 16px; letter-spacing: .01em;
+  text-shadow: var(--title-shadow);
+  display: flex; align-items: center; gap: 8px;
+}
+.brand img { display: block; filter: drop-shadow(1px 1px 0 rgba(0,0,0,.35)); }
+.file-status {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 7px;
+  padding: 3px 10px; max-width: 70%; white-space: nowrap; overflow: hidden;
+  background: var(--base); color: var(--text); border: 1px solid var(--base-deep);
+  box-shadow: var(--bevel-out); cursor: pointer; border-radius: var(--radius-sm);
+}
+.file-status:active { box-shadow: var(--bevel-in); }
+.file-status .label { overflow: hidden; text-overflow: ellipsis; }
+.file-status .dot {
+  /* settings gear, coloured by save state (green saved, amber saving, red error) */
+  width: 17px; height: 17px; flex: none; background: var(--muted);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform .3s ease;
+}
+.file-status:hover .dot { transform: rotate(60deg); }
+.file-status.saved .dot { background: #3fb24a; }
+.file-status.saving .dot, .file-status.dirty .dot { background: #e5b232; }
+.file-status.error .dot { background: #d8352b; }
+.file-status.error { outline: 2px solid var(--err); outline-offset: -3px; }
+
+main { flex: 1; overflow: auto; padding: 22px 22px 64px; }
+main > section { max-width: 940px; margin: 0 auto; }
+
+/* ---------- raised group boxes ---------- */
+.cite-box, .bib-section {
+  background: var(--base); padding: 14px 16px; border-radius: var(--radius);
+  box-shadow: var(--bevel-out2); border: 1px solid var(--base-deep);
+}
+.cite-box { position: relative; }
+.cite-box::before, .bib-section::before {
+  display: block; font-weight: bold; font-size: 11px; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 8px;
+}
+.cite-box::before { content: "Find a source"; }
+.bib-section::before { content: "Bibliography"; }
+
+/* ---------- text fields: sunken ---------- */
+select, input, textarea {
+  background: var(--field); border: 1px solid var(--base-deep); border-radius: var(--radius-sm);
+  box-shadow: var(--bevel-in); padding: 6px 8px;
+}
+input:focus, textarea:focus, select:focus {
+  outline: 2px solid var(--select); outline-offset: 0;
+}
+select {
+  background: var(--base); box-shadow: var(--bevel-out2); padding: 4px 6px; cursor: pointer;
+}
+
+.cite-box form { display: flex; gap: 8px; }
+#search { flex: 1; font-size: 16px; padding: 9px 10px; }
+.cite-sub { display: flex; gap: 12px; align-items: center; margin-top: 6px; min-height: 20px; }
+
+/* ---------- buttons: raised, push in when pressed ---------- */
+button.primary, button.secondary, button.danger {
+  border-radius: max(3px, var(--radius-sm)); padding: 7px 18px; cursor: pointer; min-width: 80px;
+  background: linear-gradient(to bottom, var(--btn-a), var(--btn-b));
+  border: 1px solid var(--base-deep);
+  box-shadow: var(--bevel-out2);
+}
+button.primary:active, button.secondary:active, button.danger:active {
+  box-shadow: var(--bevel-in2); background: linear-gradient(to top, var(--btn-a), var(--btn-b));
+}
+button.primary {
+  font-weight: 600; color: var(--primary-text); text-shadow: var(--title-shadow);
+  background: linear-gradient(to bottom, var(--primary-a), var(--primary-b));
+  /* Motif default button: an extra sunken ring around it */
+  outline: var(--primary-ring); outline-offset: 2px;
+}
+button.primary:active { background: linear-gradient(to top, var(--primary-a), var(--primary-b)); }
+button.primary:disabled { opacity: .75; cursor: progress; }
+#search-btn { min-width: 110px; font-size: 15px; margin-left: 4px; }
+button.danger { color: var(--err); }
+button.link { background: none; border: none; color: var(--link); cursor: pointer; padding: 0 4px; text-decoration: underline; }
+button.link:hover { color: var(--link-hover); }
+button.icon {
+  width: 30px; height: 28px; padding: 0; cursor: pointer; color: var(--text);
+  background: var(--base); border: 1px solid var(--base-deep); box-shadow: var(--bevel-out); border-radius: max(3px, var(--radius-sm));
+}
+button.icon:active { box-shadow: var(--bevel-in); }
+
+.choices { margin-top: 10px; background: var(--field); box-shadow: var(--bevel-in2); border: 1px solid var(--base-deep); border-radius: var(--radius); overflow: hidden; }
+.choices-head {
+  display: flex; justify-content: space-between; padding: 4px 8px; font-weight: bold;
+  background: linear-gradient(to bottom, var(--title-a), var(--title-b)); color: var(--title-text);
+}
+.choices-head .muted { color: var(--title-muted); }
+.choices-head button.link { color: var(--title-text); }
+.choices ul { list-style: none; margin: 0; padding: 2px; max-height: 340px; overflow: auto; }
+.choices li button { width: 100%; text-align: left; background: none; border: none; padding: 6px 8px; cursor: pointer; }
+.choices li button:hover, .choices li button:focus { background: var(--select-soft); outline: 1px dotted var(--base-deep); }
+
+/* ---------- bibliography ---------- */
+.bib-section { margin-top: var(--box-gap); }
+.bib-toolbar { display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; margin-bottom: 12px; }
+.field-inline { display: flex; flex-direction: column; gap: 3px; font-size: 12px; font-weight: bold; color: var(--muted); }
+.field-inline select { font-size: 14px; font-weight: normal; color: var(--text); max-width: 400px; }
+
+.bibliography {
+  background: var(--paper); box-shadow: var(--bevel-in2); border: 1px solid var(--base-deep); border-radius: var(--radius-sm);
+  font-family: "Times New Roman", Times, Georgia, serif; font-size: 15px; padding: 2px;
+}
+.bibliography:empty { display: none; }
+.entry { display: flex; gap: 12px; padding: 10px 12px; border-bottom: 1px solid var(--rule); }
+.entry:last-child { border-bottom: none; }
+.entry:hover { background: var(--hover); }
+.entry.flash { animation: flash 2.2s ease-out; }
+@keyframes flash { from { background: var(--select-soft); } }
+.entry-text { flex: 1; padding-left: 2em; text-indent: -2em; overflow-wrap: anywhere; }
+.entry-text .csl-left-margin { display: inline-block; min-width: 2.2em; text-indent: 0; }
+.entry-text .csl-right-inline { display: inline; }
+.entry-text .csl-block { display: block; }
+.entry-side { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-family: Helvetica, Arial, sans-serif; }
+.key { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.entry-actions { display: flex; gap: 3px; opacity: .35; transition: opacity .12s; }
+.entry:hover .entry-actions, .entry:focus-within .entry-actions { opacity: 1; }
+
+.empty { text-align: center; padding: 36px 24px; color: var(--muted); background: var(--paper); box-shadow: var(--bevel-in2); border: 1px solid var(--base-deep); border-radius: var(--radius-sm); }
+.empty h2 { color: var(--text); font-size: 17px; margin: 0 0 8px; }
+.empty code { font-size: 12px; }
+
+.banner { padding: 6px 10px; margin-bottom: 10px; border: 1px solid var(--base-deep); box-shadow: var(--bevel-out); }
+.banner.warn { background: var(--select-soft); }
+.ok { color: var(--ok); }
+.warn-text { color: var(--warn); }
+
+/* ---------- message box (Motif information dialog look) ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+  background: var(--base); color: var(--text); padding: 9px 14px 9px 40px;
+  border: 1px solid var(--base-deep); box-shadow: var(--bevel-out2), var(--drop); border-radius: var(--radius);
+  display: flex; gap: 12px; align-items: center; max-width: min(760px, 92vw); z-index: 10;
+}
+.toast::before {
+  content: "i"; position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
+  width: 18px; height: 18px; border: 2px solid var(--select); color: var(--select); border-radius: var(--radius-sm);
+  font: bold italic 13px/14px Georgia, serif; text-align: center; background: var(--field);
+}
+.toast button.link { font-weight: bold; }
+
+/* ---------- dialogs: a 4Dwm window ---------- */
+dialog.modal {
+  border: 1px solid var(--base-deep); border-radius: var(--radius); padding: 0; width: min(560px, 94vw); max-height: 90vh;
+  background: var(--base); color: var(--text); overflow: hidden;
+  box-shadow: var(--bevel-out2), var(--drop-lg);
+}
+dialog.modal.wide { width: min(820px, 96vw); }
+dialog::backdrop { background: var(--backdrop); }
+dialog form { display: flex; flex-direction: column; max-height: 90vh; }
+dialog header {
+  padding: 6px 12px; background: linear-gradient(to bottom, var(--title-a), var(--title-b)); color: var(--title-text);
+  border-bottom: 2px solid var(--base-deep);
+}
+dialog header h2 { margin: 0; font-size: 14px; font-weight: bold; text-shadow: var(--title-shadow); }
+.modal-body { padding: 12px 16px; overflow: auto; display: flex; flex-direction: column; gap: 10px; }
+dialog footer { display: flex; gap: 10px; padding: 10px 16px 12px; border-top: 1px solid var(--base-lo); box-shadow: inset 0 1px 0 var(--base-hi); }
+dialog label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; font-weight: bold; color: var(--muted); }
+dialog label input, dialog label select, dialog label textarea { font-size: 14px; font-weight: normal; color: var(--text); }
+dialog label.check { flex-direction: row; align-items: center; gap: 8px; font-size: 14px; font-weight: normal; color: var(--text); }
+input[type="checkbox"] {
+  appearance: none; width: 14px; height: 14px; padding: 0; margin: 0;
+  background: var(--field); box-shadow: var(--bevel-out); cursor: pointer; border: 1px solid var(--base-deep); border-radius: var(--radius-sm);
+}
+input[type="checkbox"]:checked { background: var(--select); box-shadow: var(--bevel-in); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+.grid .wide { grid-column: 1 / -1; }
+textarea { min-height: 70px; resize: vertical; }
+.inline { display: flex; gap: 8px; }
+.inline input { flex: 1; }
+
+.creators-block { padding: 8px 10px; border: 1px solid var(--base-deep); box-shadow: var(--bevel-in); border-radius: var(--radius-sm); }
+.row-head { display: flex; justify-content: space-between; font-size: 11px; font-weight: bold; color: var(--muted); margin-bottom: 6px; }
+.creator { display: grid; grid-template-columns: 130px 1fr 1fr auto auto auto; gap: 6px; margin-bottom: 6px; align-items: center; }
+.creator.single { grid-template-columns: 130px 2fr 0 auto auto auto; }
+.creator.single [data-n="given"] { display: none; }
+.creator button.icon { width: auto; min-width: 26px; padding: 0 4px; font-size: 11px; }
+
+.style-results { list-style: none; margin: 0; padding: 0; max-height: 46vh; overflow: auto; background: var(--field); box-shadow: var(--bevel-in2); border: 1px solid var(--base-deep); border-radius: var(--radius-sm); }
+.style-results li { border-bottom: 1px solid var(--rule); }
+.style-results li:last-child { border-bottom: none; }
+.style-results li.muted { padding: 10px; }
+.style-results button { width: 100%; background: none; border: none; text-align: left; padding: 6px 8px; cursor: pointer; display: flex; flex-direction: column; gap: 1px; }
+.style-results button:hover, .style-results button:focus { background: var(--select-soft); }
+
+/* =====================================================================
+   Other themes (File › Settings › Theme). Each one swaps the colours and
+   flattens the IRIX bevels into a modern look with rounded corners.
+   ===================================================================== */
+[data-theme="github"], [data-theme="onedark"], [data-theme="dracula"], [data-theme="catppuccin"] {
+  --bevel-out: 0 0 0 transparent;
+  --bevel-out2: 0 0 0 transparent;
+  --bevel-in: 0 0 0 transparent;
+  --bevel-in2: 0 0 0 transparent;
+  --title-shadow: none;
+  --primary-ring: none;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --drop: 0 6px 20px rgba(0,0,0,.18);
+  --drop-lg: 0 18px 50px rgba(0,0,0,.28);
+  --box-gap: 20px;
+}
+[data-theme="github"] .topbar, [data-theme="onedark"] .topbar, [data-theme="dracula"] .topbar, [data-theme="catppuccin"] .topbar { border-bottom-width: 1px; padding: 8px 14px; }
+[data-theme="github"] .cite-box, [data-theme="github"] .bib-section,
+[data-theme="onedark"] .cite-box, [data-theme="onedark"] .bib-section,
+[data-theme="dracula"] .cite-box, [data-theme="dracula"] .bib-section,
+[data-theme="catppuccin"] .cite-box, [data-theme="catppuccin"] .bib-section { padding: 18px 20px; }
+
+/* GitHub Light: the most-installed colour theme family */
+[data-theme="github"] {
+  --page: #f6f8fa; --base: #ffffff; --base-hi: #ffffff; --base-lo: #d0d7de; --base-deep: #d0d7de;
+  --field: #ffffff; --paper: #ffffff; --text: #1f2328; --muted: #59636e;
+  --title-a: #24292f; --title-b: #24292f; --title-text: #ffffff; --title-muted: #b7bdc8;
+  --select: #0969da; --select-soft: #ddf4ff;
+  --btn-a: #f6f8fa; --btn-b: #f6f8fa;
+  --primary-a: #1f883d; --primary-b: #1a7f37; --primary-text: #ffffff;
+  --link: #0969da; --link-hover: #0550ae; --rule: #d8dee4; --hover: #f6f8fa;
+  --ok: #1a7f37; --warn: #9a6700; --err: #cf222e;
+  --backdrop: rgba(31,35,40,.4);
+  color-scheme: light;
+}
+/* One Dark (Atom / One Dark Pro) */
+[data-theme="onedark"] {
+  --page: #21252b; --base: #282c34; --base-hi: #3a3f4b; --base-lo: #181a1f; --base-deep: #3e4451;
+  --field: #1e2227; --paper: #2c313a; --text: #d7dae0; --muted: #8b929e;
+  --title-a: #21252b; --title-b: #21252b; --title-text: #d7dae0; --title-muted: #8b929e;
+  --select: #61afef; --select-soft: #2c3e55;
+  --btn-a: #333842; --btn-b: #2c313a;
+  --primary-a: #61afef; --primary-b: #4d9ee6; --primary-text: #1b1f27;
+  --link: #61afef; --link-hover: #8cc5f5; --rule: #3a3f4b; --hover: #323842;
+  --ok: #98c379; --warn: #e5c07b; --err: #e06c75;
+  --backdrop: rgba(0,0,0,.5);
+  color-scheme: dark;
+}
+/* Dracula */
+[data-theme="dracula"] {
+  --page: #21222c; --base: #282a36; --base-hi: #44475a; --base-lo: #191a21; --base-deep: #44475a;
+  --field: #21222c; --paper: #2d2f3d; --text: #f8f8f2; --muted: #a4a9cc;
+  --title-a: #191a21; --title-b: #191a21; --title-text: #f8f8f2; --title-muted: #a4a9cc;
+  --select: #bd93f9; --select-soft: #44406a;
+  --btn-a: #343746; --btn-b: #343746;
+  --primary-a: #bd93f9; --primary-b: #a77cf2; --primary-text: #21222c;
+  --link: #8be9fd; --link-hover: #b7f3ff; --rule: #3c3f51; --hover: #343746;
+  --ok: #50fa7b; --warn: #ffb86c; --err: #ff5555;
+  --backdrop: rgba(0,0,0,.5);
+  color-scheme: dark;
+}
+/* Catppuccin Mocha */
+[data-theme="catppuccin"] {
+  --page: #181825; --base: #1e1e2e; --base-hi: #45475a; --base-lo: #11111b; --base-deep: #45475a;
+  --field: #181825; --paper: #24243a; --text: #cdd6f4; --muted: #a6adc8;
+  --title-a: #11111b; --title-b: #11111b; --title-text: #cdd6f4; --title-muted: #a6adc8;
+  --select: #cba6f7; --select-soft: #3b3552;
+  --btn-a: #313244; --btn-b: #313244;
+  --primary-a: #cba6f7; --primary-b: #b993f0; --primary-text: #1e1e2e;
+  --link: #89b4fa; --link-hover: #b4cdfc; --rule: #313244; --hover: #2a2b3d;
+  --ok: #a6e3a1; --warn: #f9e2af; --err: #f38ba8;
+  --backdrop: rgba(0,0,0,.55);
+  color-scheme: dark;
+}
+/* Modern themes: soft hover lift on buttons, thin scrollbars */
+[data-theme="github"] button.secondary:hover, [data-theme="onedark"] button.secondary:hover,
+[data-theme="dracula"] button.secondary:hover, [data-theme="catppuccin"] button.secondary:hover,
+[data-theme="github"] button.icon:hover, [data-theme="onedark"] button.icon:hover,
+[data-theme="dracula"] button.icon:hover, [data-theme="catppuccin"] button.icon:hover { border-color: var(--select); }
+[data-theme="github"] button.primary:hover, [data-theme="onedark"] button.primary:hover,
+[data-theme="dracula"] button.primary:hover, [data-theme="catppuccin"] button.primary:hover { filter: brightness(1.07); }
+[data-theme="github"] ::-webkit-scrollbar, [data-theme="onedark"] ::-webkit-scrollbar,
+[data-theme="dracula"] ::-webkit-scrollbar, [data-theme="catppuccin"] ::-webkit-scrollbar { width: 10px; height: 10px; background: transparent; }
+[data-theme="github"] ::-webkit-scrollbar-thumb, [data-theme="onedark"] ::-webkit-scrollbar-thumb,
+[data-theme="dracula"] ::-webkit-scrollbar-thumb, [data-theme="catppuccin"] ::-webkit-scrollbar-thumb { border: 2px solid transparent; background-clip: padding-box; background-color: var(--base-deep); border-radius: 10px; }
+[data-theme="github"] .file-status, [data-theme="onedark"] .file-status,
+[data-theme="dracula"] .file-status, [data-theme="catppuccin"] .file-status { border-radius: 999px; background: var(--field); border-color: var(--base-deep); color: var(--text); }
+
+#set-test-result:empty { display: none; }
+
+/* ---------- Settings: lookup sources ---------- */
+.setting-group { border: 1px solid var(--base-deep); box-shadow: var(--bevel-in); border-radius: var(--radius-sm); padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+.group-head { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: bold; color: var(--muted); }
+button.icon.help-btn { width: 26px; height: 26px; border-radius: 50%; font-weight: bold; color: var(--select); }
+.source-row { display: flex; align-items: center; gap: 10px; }
+.source-text { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.source-text b { font-size: 13px; color: var(--text); }
+.source-text input { margin-top: 2px; }
+.test-result { margin: -2px 0 2px 54px; }
+.test-result:empty { display: none; }
+
+/* toggle switch */
+.switch { position: relative; display: inline-block; width: 42px; height: 22px; flex: none; cursor: pointer; }
+.switch input { position: absolute; opacity: 0; width: 0; height: 0; }
+.switch .slider {
+  position: absolute; inset: 0; background: var(--field); border: 1px solid var(--base-deep);
+  border-radius: 999px; box-shadow: var(--bevel-in); transition: background .15s;
+}
+.switch .slider::before {
+  content: ""; position: absolute; width: 16px; height: 16px; left: 2px; top: 2px; border-radius: 50%;
+  background: var(--btn-a); border: 1px solid var(--base-deep); box-shadow: var(--bevel-out); transition: transform .15s;
+}
+.switch input:checked + .slider { background: var(--select); }
+.switch input:checked + .slider::before { transform: translateX(20px); background: #fff; }
+.switch input:focus-visible + .slider { outline: 2px solid var(--select); outline-offset: 2px; }
+
+/* ---------- citation check results ---------- */
+.banner.info { background: var(--select-soft); color: var(--text); }
+.vbadge { font: 600 11px/1.6 "Segoe UI", Helvetica, Arial, sans-serif; padding: 0 7px; border-radius: 999px; white-space: nowrap; cursor: help; }
+.vbadge.good { color: var(--ok); border: 1px solid var(--ok); }
+.vbadge.bad { color: #fff; background: #c62828; border: 1px solid #8e1b1b; }
+.entry.v-unverified { background: rgba(214, 40, 40, .12); box-shadow: inset 4px 0 0 #d32f2f; }
+.entry.v-unverified .entry-text { color: #c62828; }
+[data-theme="onedark"] .entry.v-unverified .entry-text, [data-theme="dracula"] .entry.v-unverified .entry-text,
+[data-theme="catppuccin"] .entry.v-unverified .entry-text { color: #ff8a80; }
+.vnote { font: 12px/1.4 "Segoe UI", Helvetica, Arial, sans-serif; text-indent: 0; margin-top: 4px; }
+
+/* ---------- help window ---------- */
+.help-body h3 { margin: 6px 0 0; font-size: 14px; }
+.help-body p, .help-body ol { margin: 0; }
+.help-body ol { padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.help-body .code { background: var(--field); border: 1px solid var(--base-deep); border-radius: var(--radius-sm); padding: 6px 8px; font-size: 12px; user-select: all; overflow-wrap: anywhere; }
+.bad { color: #d32f2f; font-weight: 600; }
