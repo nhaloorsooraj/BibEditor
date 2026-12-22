@@ -29,12 +29,7 @@ IMPORTANT:
 
 5) Verify for errors.
 
-6) If you have any questions or need assistance:
 
-   Contact Information:
-   - Author: SOORAJ NHALOOR
-   - Email: soorajnhaloor123@gmail.com
-   - Website:nhaloorsooraj.github.io
 
 ══════════════════════════════════════════════════════════════════════════════════
 
